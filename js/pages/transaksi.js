@@ -1,6 +1,10 @@
 import { all } from '../services/db.js';
 import { ctx, isProd, voidTx, retry } from '../services/sync.js';
 const SYNC = { menunggu: 'Menunggu sinkronisasi', tersinkron: 'Tersinkron', gagal: 'Gagal sinkronisasi', lokal: 'Tersimpan lokal' };
+const METHOD_ICON = { Tunai: 'banknote', QRIS: 'qr-code', Transfer: 'landmark', Lainnya: 'wallet' };
+const SYNC_ICON = { menunggu: 'clock', tersinkron: 'cloud-check', gagal: 'cloud-alert', lokal: 'hard-drive' };
+const methodLabel = method => METHOD_ICON[method] ? method : (method || 'Metode pembayaran');
+const syncLabel = status => SYNC[status] || 'Tersinkron';
 import { rp } from '../utils/money.js';
 import { $, esc, toast, share, icon } from '../utils/dom.js';
 import { receiptText } from './kasir.js';
@@ -13,7 +17,11 @@ export async function render(root) {
     <button id="filter" class="tx-filter-btn" type="button" aria-label="Filter metode pembayaran" title="Filter metode pembayaran">${icon('filter')}</button></div>
     <div id="tl" class="list" style="margin-top:12px"></div></div>`;
   const draw = () => { const f = list.filter(t => (!q || t.no.toLowerCase().includes(q) || (t.customerName || '').toLowerCase().includes(q)) && (!m || t.method === m));
-    $('#tl').innerHTML = f.length ? f.slice(0, shown).map(t => `<button class="item btnrow" data-id="${esc(t.id)}"><div><b>${esc(t.no)}</b><small class="meta"><span>${new Date(t.at).toLocaleString('id-ID')}</span><span>${esc(t.customerName || 'Pembeli umum')}</span><span>${esc(t.method)}</span>${t.status !== 'selesai' ? '<span>Dibatalkan</span>' : ''}<span>${SYNC[t.sync] || 'Tersinkron'}</span>${t.demo ? '<span>Demo</span>' : ''}</small></div>
+    $('#tl').innerHTML = f.length ? f.slice(0, shown).map(t => `<button class="item btnrow" data-id="${esc(t.id)}"><div><b>${esc(t.no)}</b><small class="meta"><span>${new Date(t.at).toLocaleString('id-ID')}</span><span>${esc(t.customerName || 'Pembeli umum')}</span>${t.status !== 'selesai' ? '<span class="tx-extra">Dibatalkan</span>' : ''}${t.demo ? '<span class="tx-extra">Demo</span>' : ''}</small>
+      <div class="tx-icons" aria-label="Metode pembayaran dan status sinkronisasi">
+        <span class="tx-icon method" role="img" aria-label="Metode pembayaran: ${esc(methodLabel(t.method))}" title="${esc(methodLabel(t.method))}">${icon(METHOD_ICON[t.method] || 'wallet')}</span>
+        <span class="tx-icon sync sync-${esc(t.sync || 'tersinkron')}" role="img" aria-label="Status: ${esc(syncLabel(t.sync))}" title="${esc(syncLabel(t.sync))}">${icon(SYNC_ICON[t.sync] || 'cloud-check')}</span>
+      </div></div>
       <b class="${t.status !== 'selesai' ? 'strike' : ''}">${rp(t.total)}</b></button>`).join('') + (f.length > shown ? `<button class="btn" id="more">Tampilkan ${Math.min(100, f.length - shown)} transaksi berikutnya (${f.length - shown} tersisa)</button>` : '') : '<p class="empty">Tidak ada transaksi yang cocok.</p>'; };
   const load = async () => { list = (await all('transactions')).sort((a, b) => b.at - a.at); shown = 100; draw(); };
   const showFilter = () => {
