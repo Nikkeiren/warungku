@@ -45,6 +45,18 @@ export async function render(root) {
     if (b.id === 'add') return form();
     const p = ps.find(x => x.id === b.closest('[data-id]')?.dataset.id); if (!p) return;
     if (b.dataset.a === 'edit') form(p);
-    else if (b.dataset.a === 'del' && confirm(`Hapus "${p.name}"? Riwayat transaksi lama tidak berubah.`)) { try { await removeProduct(p); toast('Produk berhasil dihapus', 'success'); draw(); } catch (er) { toast('Gagal menghapus: ' + er.message, 'error'); } } });
+    else if (b.dataset.a === 'del') {
+      dlg.innerHTML = `<form method="dialog" class="confirm-dialog">
+        <h3>Hapus produk?</h3>
+        <p>Yakin ingin menghapus "${esc(p.name)}"? Riwayat transaksi yang sudah tercatat tetap tersimpan.</p>
+        <div class="rc-a"><button class="btn" value="cancel">Batal</button><button class="btn danger" value="delete">Hapus</button></div>
+      </form>`;
+      dlg.returnValue = '';
+      dlg.showModal();
+      const approved = await new Promise(resolve => {
+        dlg.addEventListener('close', () => resolve(dlg.returnValue === 'delete'), { once: true });
+      });
+      if (approved) { try { await removeProduct(p); toast('Produk berhasil dihapus', 'success'); draw(); } catch (er) { toast('Gagal menghapus: ' + er.message, 'error'); } }
+    } });
   draw();
 }
