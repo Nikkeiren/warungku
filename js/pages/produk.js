@@ -14,7 +14,7 @@ export async function render(root) {
     $('#list').innerHTML = ps.length ? ps.map(p => `<div class="item" data-id="${esc(p.id)}">${U[p.image_path] ? `<img class="th" src="${esc(U[p.image_path])}" alt="" loading="lazy">` : `<div class="th ph">${icon('produk')}</div>`}
       <div class="grow"><b>${esc(p.name)}</b>${p.active ? '' : ' <em class="tag">Nonaktif</em>'}
       <small class="meta"><span>${esc(p.category || 'Tanpa kategori')}</span><span>${esc(p.sku || 'Tanpa SKU')}</span><span>Modal ${rp(p.cost)}</span><span>Jual ${rp(p.price)}</span><span>${p.stock == null ? 'Stok tidak dilacak' : 'Stok ' + p.stock + ' ' + esc(p.unit || '')}</span></small></div>
-      <div class="acts v"><button class="btn sm" data-a="edit">Ubah</button><button class="btn sm danger" data-a="del">Hapus</button></div></div>`).join('')
+      <div class="acts v"><button class="btn sm icon-btn" data-a="edit" type="button" aria-label="Ubah produk" title="Ubah produk">${icon('pencil')}</button><button class="btn sm danger icon-btn" data-a="del" type="button" aria-label="Hapus produk" title="Hapus produk">${icon('trash')}</button></div></div>`).join('')
       : '<p class="empty">Belum ada produk. Tekan Tambah produk untuk memulai.</p>'; };
   const form = async p => { const isNew = !p; p = p || { id: uid(), active: true, unit: 'pcs' }; let blob = null, rm = false;
     const U = isProd() && p.image_path ? await urls([p.image_path]) : {}, cur = U[p.image_path];
