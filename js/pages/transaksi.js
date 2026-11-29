@@ -9,9 +9,9 @@ import { CONFIG } from '../config.js';
 export const title = 'Transaksi';
 export async function render(root) {
   const dlg = $('#dlg'); let list = [], q = '', m = '', shown = 100;
-  root.innerHTML = `<div class="tx-tools"><input id="q" class="input" type="search" placeholder="Cari nomor atau nama pembeli" aria-label="Cari nomor transaksi atau nama pembeli">
+  root.innerHTML = `<div class="tx-page"><div class="tx-tools"><input id="q" class="input" type="search" placeholder="Cari nomor atau nama pembeli" aria-label="Cari nomor transaksi atau nama pembeli">
     <button id="filter" class="tx-filter-btn" type="button" aria-label="Filter metode pembayaran" title="Filter metode pembayaran">${icon('filter')}</button></div>
-    <div id="tl" class="list" style="margin-top:12px"></div>`;
+    <div id="tl" class="list" style="margin-top:12px"></div></div>`;
   const draw = () => { const f = list.filter(t => (!q || t.no.toLowerCase().includes(q) || (t.customerName || '').toLowerCase().includes(q)) && (!m || t.method === m));
     $('#tl').innerHTML = f.length ? f.slice(0, shown).map(t => `<button class="item btnrow" data-id="${esc(t.id)}"><div><b>${esc(t.no)}</b><small class="meta"><span>${new Date(t.at).toLocaleString('id-ID')}</span><span>${esc(t.customerName || 'Pembeli umum')}</span><span>${esc(t.method)}</span>${t.status !== 'selesai' ? '<span>Dibatalkan</span>' : ''}<span>${SYNC[t.sync] || 'Tersinkron'}</span>${t.demo ? '<span>Demo</span>' : ''}</small></div>
       <b class="${t.status !== 'selesai' ? 'strike' : ''}">${rp(t.total)}</b></button>`).join('') + (f.length > shown ? `<button class="btn" id="more">Tampilkan ${Math.min(100, f.length - shown)} transaksi berikutnya (${f.length - shown} tersisa)</button>` : '') : '<p class="empty">Tidak ada transaksi yang cocok.</p>'; };
