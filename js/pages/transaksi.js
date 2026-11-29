@@ -19,8 +19,8 @@ export async function render(root) {
   const draw = () => { const f = list.filter(t => (!q || t.no.toLowerCase().includes(q) || (t.customerName || '').toLowerCase().includes(q)) && (!m || t.method === m));
     $('#tl').innerHTML = f.length ? f.slice(0, shown).map(t => `<button class="item btnrow" data-id="${esc(t.id)}"><div><b>${esc(t.no)}</b><small class="meta"><span>${new Date(t.at).toLocaleString('id-ID')}</span><span>${esc(t.customerName || 'Pembeli umum')}</span>${t.status !== 'selesai' ? '<span class="tx-extra">Dibatalkan</span>' : ''}${t.demo ? '<span class="tx-extra">Demo</span>' : ''}</small>
       <div class="tx-icons" aria-label="Metode pembayaran dan status sinkronisasi">
-        <span class="tx-icon method" role="img" aria-label="Metode pembayaran: ${esc(methodLabel(t.method))}" title="${esc(methodLabel(t.method))}">${icon(METHOD_ICON[t.method] || 'wallet')}</span>
         <span class="tx-icon sync sync-${esc(t.sync || 'tersinkron')}" role="img" aria-label="Status: ${esc(syncLabel(t.sync))}" title="${esc(syncLabel(t.sync))}">${icon(SYNC_ICON[t.sync] || 'cloud-check')}</span>
+        <span class="tx-icon method" role="img" aria-label="Metode pembayaran: ${esc(methodLabel(t.method))}" title="${esc(methodLabel(t.method))}">${icon(METHOD_ICON[t.method] || 'wallet')}</span>
       </div></div>
       <b class="${t.status !== 'selesai' ? 'strike' : ''}">${rp(t.total)}</b></button>`).join('') + (f.length > shown ? `<button class="btn" id="more">Tampilkan ${Math.min(100, f.length - shown)} transaksi berikutnya (${f.length - shown} tersisa)</button>` : '') : '<p class="empty">Tidak ada transaksi yang cocok.</p>'; };
   const load = async () => { list = (await all('transactions')).sort((a, b) => b.at - a.at); shown = 100; draw(); };
