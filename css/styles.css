@@ -374,8 +374,9 @@ html.ls #toasts{bottom:calc(76px + env(safe-area-inset-bottom))}
 }
 
 
-/* ===== Produk: tombol tambah floating, tanpa heading halaman ===== */
-.produk-list{padding-bottom:100px}
-.produk-fab{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:7;min-height:52px;padding:0 18px;border-radius:999px;display:flex;align-items:center;gap:9px;box-shadow:0 8px 22px rgba(var(--pri-rgb),.24)}
+/* ===== Produk: tombol tambah floating, ikon saja, gaya mengikuti tombol search Kasir ===== */
+.produk-list{padding-bottom:132px}
+.produk-fab{position:fixed;right:12px;bottom:calc(130px + env(safe-area-inset-bottom));z-index:6;display:flex;align-items:center;justify-content:center;height:48px;width:48px;min-height:48px;padding:0;overflow:hidden;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--s);color:var(--pri);box-shadow:var(--shadow-md);cursor:pointer}
 .produk-fab .ic{width:22px;height:22px}
-@media(min-width:900px){.produk-fab{bottom:24px;right:28px}.produk-list{padding-bottom:80px}}
+@media(min-width:900px){.produk-fab{right:28px;bottom:24px}.produk-list{padding-bottom:88px}}
+@media(orientation:landscape) and (max-height:600px){.produk-fab{bottom:calc(74px + env(safe-area-inset-bottom))}}
