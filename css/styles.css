@@ -446,3 +446,12 @@ html.ls #toasts{bottom:calc(76px + env(safe-area-inset-bottom))}
 .tx-total{display:flex;flex:none;flex-direction:column;align-items:flex-end;justify-content:center;gap:4px;min-width:72px}
 .tx-total>b{white-space:nowrap}
 .tx-total .tx-icon.method{width:24px;height:24px;align-self:flex-end}
+
+
+/* Transaksi: dua ikon berada pada satu garis, masing-masing di ujung kiri dan kanan. */
+.item.btnrow{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:10px;row-gap:4px;align-items:start}
+.item.btnrow>div:first-child{grid-column:1;grid-row:1;min-width:0}
+.item.btnrow>.tx-total{grid-column:2;grid-row:1;display:flex;align-items:flex-end;justify-content:flex-start;min-width:0}
+.item.btnrow>.tx-icons{grid-column:1/-1;grid-row:2;display:flex;align-items:center;justify-content:space-between;width:100%;min-height:24px;margin-top:0}
+.item.btnrow>.tx-icons .tx-icon{width:24px;height:24px;min-width:24px;flex:none}
+.item.btnrow>.tx-icons .tx-icon.sync,.item.btnrow>.tx-icons .tx-icon.method{grid-column:auto}
