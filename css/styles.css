@@ -380,3 +380,14 @@ html.ls #toasts{bottom:calc(76px + env(safe-area-inset-bottom))}
 .produk-fab .ic{width:22px;height:22px}
 @media(min-width:900px){.produk-fab{right:28px;bottom:24px}.produk-list{padding-bottom:88px}}
 @media(orientation:landscape) and (max-height:600px){.produk-fab{bottom:calc(24px + env(safe-area-inset-bottom))}}
+
+
+/* ===== Transaksi: pencarian dan filter ikon, tanpa judul halaman ===== */
+.tx-tools{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:10px;align-items:center;margin-bottom:12px}
+.tx-tools .input{min-height:48px}
+.tx-filter-btn{display:flex;align-items:center;justify-content:center;width:48px;height:48px;min-width:48px;padding:0;border:1px solid var(--line);border-radius:var(--r-md);background:var(--s);color:var(--pri);box-shadow:var(--shadow-sm);cursor:pointer}
+.tx-filter-btn:active{transform:scale(.98)}
+.tx-filter-btn .ic{width:22px;height:22px}
+.tx-filter-options{display:grid;gap:8px;margin-top:14px}
+.tx-filter-options .btn{width:100%;justify-content:flex-start}
+.tx-filter-options .btn.on{border-color:var(--pri);background:var(--pri2);color:var(--pri)}
