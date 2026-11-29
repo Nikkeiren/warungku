@@ -1,8 +1,8 @@
 import { all } from '../services/db.js';
 import { ctx, isProd, voidTx, retry } from '../services/sync.js';
 const SYNC = { menunggu: 'Menunggu sinkronisasi', tersinkron: 'Tersinkron', gagal: 'Gagal sinkronisasi', lokal: 'Tersimpan lokal' };
-const METHOD_ICON = { Tunai: 'banknote', QRIS: 'qr-code', Transfer: 'landmark', Lainnya: 'wallet' };
-const SYNC_ICON = { menunggu: 'clock', tersinkron: 'cloud-check', gagal: 'cloud-alert', lokal: 'hard-drive' };
+const METHOD_ICON = { Tunai: 'cash-banknote', QRIS: 'qrcode', Transfer: 'building-bank', Lainnya: 'wallet' };
+const SYNC_ICON = { menunggu: 'clock', tersinkron: 'cloud-check', gagal: 'cloud-exclamation', lokal: 'device-floppy' };
 const methodLabel = method => METHOD_ICON[method] ? method : (method || 'Metode pembayaran');
 const syncLabel = status => SYNC[status] || 'Tersinkron';
 import { rp } from '../utils/money.js';
