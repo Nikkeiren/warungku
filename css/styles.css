@@ -438,3 +438,11 @@ html.ls #toasts{bottom:calc(76px + env(safe-area-inset-bottom))}
 .tx-icon.sync-gagal{color:var(--bad)}
 .tx-icon.sync-lokal{color:var(--info)}
 .tx-extra{display:inline-flex;align-items:center;padding:1px 6px;border-radius:6px;background:var(--warn-soft);color:var(--warn);font-size:var(--fs-xs)}
+
+
+/* Transaksi: ikon metode tepat di bawah nominal, rata kanan; ikon sinkron tetap di kiri. */
+.tx-icons{grid-template-columns:24px;justify-content:start}
+.tx-icons .tx-icon.sync{grid-column:1}
+.tx-total{display:flex;flex:none;flex-direction:column;align-items:flex-end;justify-content:center;gap:4px;min-width:72px}
+.tx-total>b{white-space:nowrap}
+.tx-total .tx-icon.method{width:24px;height:24px;align-self:flex-end}
