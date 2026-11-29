@@ -423,7 +423,7 @@ html.ls #toasts{bottom:calc(76px + env(safe-area-inset-bottom))}
 
 /* ===== Transaksi: ikon metode pembayaran + status sinkronisasi ===== */
 .item.btnrow>div{flex:1;min-width:0}
-.tx-icons{display:flex;align-items:center;justify-content:space-between;width:100%;gap:12px;margin-top:5px;min-height:24px}
+.tx-icons{display:grid;grid-template-columns:24px 24px;align-items:center;justify-content:space-between;width:100%;gap:12px;margin-top:5px;min-height:24px}
 .tx-icon{flex:0 0 24px}
 .tx-icon{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;color:var(--mut)}
 .tx-icon .ic{width:20px;height:20px}
