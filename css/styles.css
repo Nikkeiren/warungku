@@ -425,6 +425,7 @@ html.ls #toasts{bottom:calc(76px + env(safe-area-inset-bottom))}
 .tx-icons{display:flex;align-items:center;gap:12px;margin-top:5px;min-height:22px}
 .tx-icon{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;color:var(--mut)}
 .tx-icon .ic{width:20px;height:20px}
+.tx-icon .ic.tabler{stroke-width:2}
 .tx-icon.method{color:var(--pri)}
 .tx-icon.sync-tersinkron{color:var(--ok)}
 .tx-icon.sync-menunggu{color:var(--warn)}
