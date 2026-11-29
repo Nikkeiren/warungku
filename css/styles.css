@@ -419,3 +419,15 @@ html.ls #toasts{bottom:calc(76px + env(safe-area-inset-bottom))}
   .ls .tx-tools{left:calc(var(--sbw) + 12px);right:12px;bottom:12px}
   .ls .tx-page .list{padding-bottom:84px}
 }
+
+
+/* ===== Transaksi: ikon metode pembayaran + status sinkronisasi ===== */
+.tx-icons{display:flex;align-items:center;gap:12px;margin-top:5px;min-height:22px}
+.tx-icon{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;color:var(--mut)}
+.tx-icon .ic{width:20px;height:20px}
+.tx-icon.method{color:var(--pri)}
+.tx-icon.sync-tersinkron{color:var(--ok)}
+.tx-icon.sync-menunggu{color:var(--warn)}
+.tx-icon.sync-gagal{color:var(--bad)}
+.tx-icon.sync-lokal{color:var(--info)}
+.tx-extra{display:inline-flex;align-items:center;padding:1px 6px;border-radius:6px;background:var(--warn-soft);color:var(--warn);font-size:var(--fs-xs)}
